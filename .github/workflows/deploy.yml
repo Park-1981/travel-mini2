@@ -75,10 +75,10 @@ jobs:
           cp ~/llm/.h200-deploy/.env ~/llm/deploy/travel-mini/.env'
 
       - name: compose 로 다시 올리기
-        run: ssh -o BatchMode=yes h200 'cd ~/llm/deploy/travel-mini && docker compose up -d --build'
+        run: ssh -o BatchMode=yes h200 'cd ~/LLM/deploy/travel-mini && docker compose up -d --build'
 
       - name: 컨테이너 확인
-        run: ssh -o BatchMode=yes h200 'cd ~/llm/deploy/travel-mini && docker compose ps'
+        run: ssh -o BatchMode=yes h200 'cd ~/LLM/deploy/travel-mini && docker compose ps'
 
       - name: 백엔드 /health 확인 (켜질 때 문서 임베딩으로 수십 초 걸림 → 5초마다 최대 30번)
         run: >-

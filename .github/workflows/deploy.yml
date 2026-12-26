@@ -70,9 +70,9 @@ jobs:
         run: >-
           ssh -o BatchMode=yes h200
           'docker rm -f travel-mini-backend-$USER travel-mini-frontend-$USER 2>/dev/null;
-          rm -rf ~/llm/deploy/travel-mini && mkdir -p ~/llm/deploy/travel-mini &&
-          tar -xf ~/deploy.tar -C ~/llm/deploy/travel-mini && rm ~/deploy.tar &&
-          cp ~/llm/.h200-deploy/.env ~/llm/deploy/travel-mini/.env'
+          rm -rf ~/LLM/deploy/travel-mini && mkdir -p ~/LLM/deploy/travel-mini &&
+          tar -xf ~/deploy.tar -C ~/LLM/deploy/travel-mini && rm ~/deploy.tar &&
+          cp ~/LLM/.h200-deploy/.env ~/LLM/deploy/travel-mini/.env'
 
       - name: compose 로 다시 올리기
         run: ssh -o BatchMode=yes h200 'cd ~/LLM/deploy/travel-mini && docker compose up -d --build'
@@ -83,5 +83,5 @@ jobs:
       - name: 백엔드 /health 확인 (켜질 때 문서 임베딩으로 수십 초 걸림 → 5초마다 최대 30번)
         run: >-
           ssh -o BatchMode=yes h200
-          'cd ~/llm/deploy/travel-mini && set -a && . ./.env && set +a &&
+          'cd ~/LLM/deploy/travel-mini && set -a && . ./.env && set +a &&
           for i in $(seq 1 30); do curl -sf localhost:$BACKEND_PORT/health && exit 0; sleep 5; done; exit 1'
